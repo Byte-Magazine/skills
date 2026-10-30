@@ -1,0 +1,5 @@
+{
+  "fixed_packs": ["logos_td", "SocialEmojis"],
+  "lookup_order_note": "per-mag pack first, then fixed_packs in this order",
+  "footer_slots": ["telegram", "twitter", "website", "linkedin"]
+}

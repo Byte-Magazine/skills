@@ -58,6 +58,7 @@ the full list of supported agents and flags.
 | --- | --- |
 | [`byte-virastari`](skills/byte-virastari/SKILL.md) | Persian copy-editing (ویراستاری نگارشی) for Byte Magazine articles — applies Farhangestan-based Persian orthography rules and Byte's house style. |
 | [`byte-nashr`](skills/byte-nashr/SKILL.md) | Publishes a byte-virastari-corrected article into the byte-new-website repo — writes frontmatter, resolves/creates authors, optimizes images, and converts footnote markers into Tooltip components. |
+| [`channelpost`](skills/channelpost/SKILL.md) | Builds Telegram channel posts (premium custom emoji) for Byte articles from byte-mag.ir URLs, previews them in Saved Messages, and schedules them in @byte_mag only after explicit approval. |
 
 ## Adding a new skill
 

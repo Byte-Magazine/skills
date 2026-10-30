@@ -1,0 +1,3 @@
+telethon>=1.36
+pysocks>=1.7   # SOCKS proxy (TG_PROXY)
+pillow>=10   # only for emoji_pack.py sheet
