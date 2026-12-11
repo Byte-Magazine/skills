@@ -1,24 +1,19 @@
 ---
 name: byte-nashr
-description: Publishes a byte-virastari-corrected Persian article (text + loose images) into the byte-new-website repo as a schema-valid MDX article — writes SEO-ready frontmatter, resolves/creates authors, optimizes images (SVG passthrough, WebP conversion of all raster images) and writes descriptive alt text for each, converts {{term|explanation}} markers and any markdown footnotes into Tooltip components (the site has no footnotes), and validates against the site's content schema. Use when asked to add/publish an edited Byte article to the website.
+description: Prepare edited Byte Magazine articles for byte-new-website as schema-valid MDX. Use when adding or publishing Byte articles from edited text, Figma, or PDF. Preserves article images and captions, resolves authors, writes frontmatter, and converts footnotes to Tooltip.
 ---
 
 # انتشار بایت
 
-این اسکیل خروجی `byte-virastari` (متن ویراستاری‌شده + عکس‌های آزاد) را
-به یک مقالهٔ کامل و معتبر (طبق اسکیمای محتوا) در ریپوی `byte-new-website`
-تبدیل می‌کند.
-
-**کِی فعال شو:** وقتی کاربر یک متن ویراستاری‌شده دارد (معمولاً خروجی
-`byte-virastari`) و می‌خواهد آن را به‌عنوان مقالهٔ جدید در وب‌سایت بایت
-اضافه کند.
+متن ویراستاری‌شدهٔ بایت را، چه به‌صورت فایل متن و تصویر و چه در فیگما یا PDF،
+به مقالهٔ معتبر MDX در ریپوی `byte-new-website` تبدیل کن.
 
 ## مرجع‌ها
 
 - `references/schema-va-mahal.md` — اسکیمای frontmatter مقاله و قرارداد
   محل قرارگیری فایل‌ها/اسلاگ.
-- `references/tasavir.md` — سیاست بهینه‌سازی تصاویر (SVG بدون تغییر،
-  تبدیل به WebP برای فایل‌های بزرگ‌تر از ۳۰۰ کیلوبایت).
+- `references/tasavir.md` برای پیدا کردن تصاویر در منبع، تعیین جای آن‌ها
+  در متن و بهینه‌سازی فایل‌ها.
 - `references/nevisandegan.md` — روند تشخیص/تأیید/ساخت نویسنده.
 
 ## مسیر ریپوی وب‌سایت
@@ -29,11 +24,9 @@ description: Publishes a byte-virastari-corrected Persian article (text + loose 
 
 ## گردش‌کار
 
-1. **خواندن پوشهٔ ورودی.** متن ویراستاری‌شده (معمولاً حاوی نشانه‌های
-   `{{واژه|توضیح}}`) و تمام عکس‌های آزاد کنار آن را بخوان. پوشهٔ ورودی
-   ساختار خاصی ندارد — خودت باید تشخیص بدهی کدام عکس کجای متن استفاده
-   می‌شود (بر اساس نام فایل، ترتیب در متن، یا ارجاع صریح نویسنده به
-   تصویر).
+1. **خواندن منبع.** متن ویراستاری‌شده و فایل‌های همراه آن را بخوان. اگر
+   منبع شامل فیگما، PDF یا نسخهٔ صفحه‌آرایی‌شده است، همهٔ صفحه‌های هر مقاله
+   را برای عکس، شکل و کپشن بررسی کن. جای هر تصویر را در ترتیب خواندن ثبت کن.
 
 2. **نگارش frontmatter.** طبق `references/schema-va-mahal.md`:
    - `title`, `description` را از متن استخراج کن؛ `description` بین ۷۰
@@ -55,14 +48,15 @@ description: Publishes a byte-virastari-corrected Persian article (text + loose 
    بده و تأیید بگیر، چه برای استفادهٔ دوباره از شناسهٔ موجود، چه برای
    ساخت نویسندهٔ جدید. هرگز خودسرانه تصمیم نگیر.
 
-5. **پردازش تصاویر.** طبق `references/tasavir.md` — SVGها بدون تغییر،
-   همهٔ رستری‌ها با `cwebp` به WebP تبدیل و در `img/` مقاله (داخل سایت) قرار بگیرند،
-   ارجاعات داخل متن به‌روزرسانی شوند، فایل‌ها در `img/` مقالهٔ جدید (و
-   عکس نویسنده در صورت وجود در `public/img/authors/`، آن هم WebP) قرار بگیرند. برای **هر** تصویر داخل متن متن جایگزین
-   توصیفی بنویس (`![...](./img/x.webp)`) — جزئیات در `references/tasavir.md`.
+5. **پردازش تصاویر.** تصویرهای مقاله را جداگانه طبق
+   `references/tasavir.md` استخراج و بهینه کن. فایل هر تصویر را در `img/`
+   و ارجاع آن را همراه متن جایگزین و کپشن منبع در جای متناظر `index.mdx`
+   قرار بده. این مرحله عکس نویسنده‌ای را که در خود مقاله آمده هم شامل می‌شود.
 
 6. **تیترها.** تیترهای داخل متن از `##` شروع شوند، نه `#` (عنوان مقاله
-   تنها `<h1>` صفحه است).
+   تنها `<h1>` صفحه است). چیدمان و داده‌های منبع چاپی را با
+   ساختار MDX و HTML موجود در سایت بازسازی کن. جزئیات در
+   `references/schema-va-mahal.md` آمده است.
 
 7. **تبدیل پاورقی به Tooltip — در سایت بایت فوت‌نوت وجود ندارد.**
    فقط Tooltip داریم؛ پس **هر** پاورقی‌ای باید Tooltip شود:
@@ -102,6 +96,9 @@ description: Publishes a byte-virastari-corrected Persian article (text + loose 
    اگر خطایی گزارش شد (مثلاً frontmatter نامعتبر طبق
    `lib/content/schema.test.ts`)، آن را برای کاربر توضیح بده و اصلاح
    کن؛ دوباره اعتبارسنجی را اجرا کن تا پاک شود.
+   برای منابع صفحه‌آرایی‌شده، ارجاع‌ها و ترتیب تصاویر را با صفحه‌های منبع
+   تطبیق بده. هر تصویر جاافتاده را با نام مقاله، صفحه یا فریم و دلیل
+   گزارش کن.
 
 ## نکات تکمیلی (از تجربهٔ انتشار)
 
